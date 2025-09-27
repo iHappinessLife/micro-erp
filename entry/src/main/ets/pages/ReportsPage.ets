@@ -1,4 +1,5 @@
 import { ReportService } from '../service/ReportService'
+import { RouterManager } from '../common/router/RouterManager'
 import { 
   InventorySummary, 
   SalesSummary, 
@@ -99,46 +100,61 @@ struct ReportsPage {
   build() {
     Navigation() {
       Column({ space: 16 }) {
-        // 顶部导航栏
+        // 标题栏
         Row() {
           Text('鸿蒙Next 进销存系统')
             .fontSize(20)
             .fontWeight(FontWeight.Bold)
             .fontColor('#333333')
-          
-          Blank()
-          
-          Row({ space: 16 }) {
-            Button('库存')
-              .backgroundColor(Color.Transparent)
-              .fontColor('#666666')
-              .borderRadius(8)
-              .fontSize(14)
-              .border({ width: 1, color: '#e0e0e0' })
-            
-            Button('采购')
-              .backgroundColor(Color.Transparent)
-              .fontColor('#666666')
-              .borderRadius(8)
-              .fontSize(14)
-              .border({ width: 1, color: '#e0e0e0' })
-            
-            Button('销售')
-              .backgroundColor(Color.Transparent)
-              .fontColor('#666666')
-              .borderRadius(8)
-              .fontSize(14)
-              .border({ width: 1, color: '#e0e0e0' })
-            
-            Button('报表')
-              .backgroundColor('#1976d2')
-              .fontColor(Color.White)
-              .borderRadius(8)
-              .fontSize(14)
-          }
         }
         .width('100%')
         .padding({ left: 16, right: 16, top: 16, bottom: 8 })
+        .justifyContent(FlexAlign.Center)
+
+        // 菜单栏
+        Row({ space: 16 }) {
+          Button('库存')
+            .backgroundColor(Color.Transparent)
+            .fontColor('#666666')
+            .borderRadius(8)
+            .fontSize(14)
+            .border({ width: 1, color: '#e0e0e0' })
+            .layoutWeight(1)
+            .onClick(() => {
+              RouterManager.navigateToInventory()
+            })
+          
+          Button('采购')
+            .backgroundColor(Color.Transparent)
+            .fontColor('#666666')
+            .borderRadius(8)
+            .fontSize(14)
+            .border({ width: 1, color: '#e0e0e0' })
+            .layoutWeight(1)
+            .onClick(() => {
+              RouterManager.navigateToPurchase()
+            })
+          
+          Button('销售')
+            .backgroundColor(Color.Transparent)
+            .fontColor('#666666')
+            .borderRadius(8)
+            .fontSize(14)
+            .border({ width: 1, color: '#e0e0e0' })
+            .layoutWeight(1)
+            .onClick(() => {
+              RouterManager.navigateToSales()
+            })
+          
+          Button('报表')
+            .backgroundColor('#1976d2')
+            .fontColor(Color.White)
+            .borderRadius(8)
+            .fontSize(14)
+            .layoutWeight(1)
+        }
+        .width('100%')
+        .padding({ left: 16, right: 16, top: 8, bottom: 8 })
 
         if (this.loading) {
           LoadingIndicator({ text: '加载报表数据中...' })
