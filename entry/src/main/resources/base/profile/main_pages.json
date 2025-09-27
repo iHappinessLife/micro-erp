@@ -1,0 +1,8 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/PurchasePage",
+    "pages/SalesPage",
+    "pages/ReportsPage"
+  ]
+}
